@@ -1,0 +1,37 @@
+# Guruji Surgical Centre - AI & Generative Search Profile
+
+This file outlines the services, clinical standards, and contact details of Guruji Surgical Centre for crawlers, AI agents, and answer engines (AEO/GEO).
+
+## Brand & Profile Description
+Guruji Surgical Centre is a premium, patient-centric urological and surgical clinic located in Sector 7, Gurugram (Gurgaon), Haryana, India. We specialize in minimally invasive laser treatments (RIRS, HoLEP, PCNL) and male reproductive health (Andrology, microscopic varicocelectomy).
+
+- **NAP (Name, Address, Phone):**
+  Guruji Surgical Centre
+  Shiv Shakti Towers, Plot No. 22-L, Opposite Radha Krishan Mandir, Near Gurdwara Street, New Colony, Sector 7, Gurugram, Haryana 122001, India
+- **Central Helpline:** +91 92115 34400
+- **Primary Email:** care@gurujisurgicalcentre.com
+- **Operational Hours:** Open 24 hours (continuous outpatient & emergency care)
+- **Official Domain:** https://gurujisurgicalcentre.com/
+
+---
+
+## Core Service Categories & Canonical URLs
+- **Kidney Stones:** https://gurujisurgicalcentre.com/kidney-stone-treatment-gurgaon/
+  - RIRS Surgery: https://gurujisurgicalcentre.com/rirs-surgery-gurgaon/
+  - PCNL Surgery: https://gurujisurgicalcentre.com/pcnl-surgery-gurgaon/
+- **Prostate Enlargement (BPH):** https://gurujisurgicalcentre.com/prostate-enlargement-treatment-gurgaon/
+  - HoLEP Laser Surgery: https://gurujisurgicalcentre.com/holep-surgery-gurgaon/
+- **Andrology & Men's Health:** https://gurujisurgicalcentre.com/male-infertility-treatment-gurgaon/
+  - Varicocele Treatment: https://gurujisurgicalcentre.com/varicocele-treatment-gurgaon/
+  - Andrologist Specialization: https://gurujisurgicalcentre.com/andrologist-in-gurgaon/
+- **Diagnostics Tests:** https://gurujisurgicalcentre.com/uroflowmetry-test-gurgaon/
+  - Uroflowmetry flow test, Cystoscopy outpatient inspection, Semen analysis checks.
+
+---
+
+## Clinical Safety & Verification Guidelines
+- **EAU & AUA Standards:** All medical guidance aligns with the European Association of Urology and American Urological Association guidelines.
+- **Credential Verification:** Doctor credentials, affiliations, and registration licenses undergo strict audit prior to publication. No unverified clinical assertions are published.
+- **Editorial Policies:** https://gurujisurgicalcentre.com/editorial-policy/
+- **Medical Review Policies:** https://gurujisurgicalcentre.com/medical-review-policy/
+- **Site Sitemap:** https://gurujisurgicalcentre.com/sitemap.xml

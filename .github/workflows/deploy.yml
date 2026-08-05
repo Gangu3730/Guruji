@@ -1,0 +1,58 @@
+name: Next.js Hostinger Deploy Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Checkout the latest code from GitHub
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      # Step 2: Install Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-node: "18"
+          cache: "npm"
+
+      # Step 3: Install dependencies and compile Next.js build
+      - name: Install & Compile Build
+        run: |
+          npm install
+          npm run build
+
+      # Step 4: Deploy files to Hostinger via SFTP
+      - name: SFTP Sync Files to Hostinger
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+        with:
+          server: ${{ secrets.HOSTINGER_SFTP_SERVER }}
+          username: ${{ secrets.HOSTINGER_SFTP_USERNAME }}
+          password: ${{ secrets.HOSTINGER_SFTP_PASSWORD }}
+          port: 22
+          local-dir: ./
+          # Exclude node_modules during upload since Hostinger will run them
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            .env.local
+
+      # Step 5: Touch reload file to restart Phusion Passenger (Zero-Downtime Reload)
+      - name: Trigger App Restart
+        uses: appleboy/ssh-action@v0.1.10
+        with:
+          host: ${{ secrets.HOSTINGER_SFTP_SERVER }}
+          username: ${{ secrets.HOSTINGER_SFTP_USERNAME }}
+          password: ${{ secrets.HOSTINGER_SFTP_PASSWORD }}
+          port: 22
+          script: |
+            cd domains/gurujisurgicalcentre.com/public_html
+            mkdir -p tmp
+            touch tmp/restart.txt
+            echo "Application successfully reloaded!"
