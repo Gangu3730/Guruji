@@ -54,13 +54,14 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+  const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-RN0LTLEM1R";
 
   return (
     <html lang="en" className={`${poppins.variable} scroll-smooth`}>
       <body className="min-h-screen bg-slate-50 text-slate-800 flex flex-col antialiased selection:bg-sky-100 selection:text-sky-900 pb-16 md:pb-0">
         {/* Google Analytics GA4 Tag */}
         <GoogleAnalytics gaId={gaMeasurementId} />
+
 
         {/* Skip to Content accessibility link */}
         <a
