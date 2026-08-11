@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 jobs:
   deploy:
@@ -12,47 +13,56 @@ jobs:
     steps:
       # Step 1: Checkout the latest code from GitHub
       - name: Checkout Code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
-      # Step 2: Install Node.js
+      # Step 2: Install Node.js 20
       - name: Setup Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
-          node-node: "18"
+          node-version: "20"
           cache: "npm"
 
       # Step 3: Install dependencies and compile Next.js build
       - name: Install & Compile Build
         run: |
-          npm install
+          npm ci
           npm run build
 
       # Step 4: Deploy files to Hostinger via SFTP
       - name: SFTP Sync Files to Hostinger
         uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+        if: ${{ env.HOSTINGER_SFTP_SERVER != '' }}
+        env:
+          HOSTINGER_SFTP_SERVER: ${{ secrets.HOSTINGER_SFTP_SERVER }}
         with:
           server: ${{ secrets.HOSTINGER_SFTP_SERVER }}
           username: ${{ secrets.HOSTINGER_SFTP_USERNAME }}
           password: ${{ secrets.HOSTINGER_SFTP_PASSWORD }}
-          port: 22
+          port: ${{ secrets.HOSTINGER_SFTP_PORT || 22 }}
           local-dir: ./
-          # Exclude node_modules during upload since Hostinger will run them
+          # Exclude git metadata and local development configs
           exclude: |
             **/.git*
             **/.git*/**
             **/node_modules/**
             .env.local
+            .env.development
 
-      # Step 5: Touch reload file to restart Phusion Passenger (Zero-Downtime Reload)
+      # Step 5: Touch reload file to restart Passenger / Node app (Zero-Downtime Reload)
       - name: Trigger App Restart
-        uses: appleboy/ssh-action@v0.1.10
+        uses: appleboy/ssh-action@v1.0.3
+        continue-on-error: true
+        if: ${{ env.HOSTINGER_SFTP_SERVER != '' }}
+        env:
+          HOSTINGER_SFTP_SERVER: ${{ secrets.HOSTINGER_SFTP_SERVER }}
         with:
           host: ${{ secrets.HOSTINGER_SFTP_SERVER }}
           username: ${{ secrets.HOSTINGER_SFTP_USERNAME }}
           password: ${{ secrets.HOSTINGER_SFTP_PASSWORD }}
-          port: 22
+          port: ${{ secrets.HOSTINGER_SFTP_PORT || 22 }}
           script: |
-            cd domains/gurujisurgicalcentre.com/public_html
+            cd domains/gurujisurgicalcentre.com/public_html || cd public_html || cd ~/public_html
             mkdir -p tmp
             touch tmp/restart.txt
             echo "Application successfully reloaded!"
+
