@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BottomNav from "@/components/BottomNav";
 import ClickTracker from "@/components/ClickTracker";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 import { SITE_METADATA } from "@/lib/config";
 
 const poppins = Poppins({
@@ -38,7 +39,14 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true
-  }
+  },
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? {
+        verification: {
+          google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+        },
+      }
+    : {})
 };
 
 export default function RootLayout({
@@ -46,9 +54,14 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+
   return (
     <html lang="en" className={`${poppins.variable} scroll-smooth`}>
       <body className="min-h-screen bg-slate-50 text-slate-800 flex flex-col antialiased selection:bg-sky-100 selection:text-sky-900 pb-16 md:pb-0">
+        {/* Google Analytics GA4 Tag */}
+        <GoogleAnalytics gaId={gaMeasurementId} />
+
         {/* Skip to Content accessibility link */}
         <a
           href="#main-content"
@@ -77,3 +90,4 @@ export default function RootLayout({
     </html>
   );
 }
+

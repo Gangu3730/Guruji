@@ -11,10 +11,10 @@ Production-ready, highly optimized Next.js App Router website for **Guruji Surgi
 - **SSG Compilation:** `generateStaticParams` used to compile all 51 service routes and 50 blog articles into static HTML at build time for extreme performance.
 
 ## Key Directories
-- `/data/` - Global keyword registries (`seo-keyword-map.ts`) and article content collections.
+- `/data/` - Keyword registries (`seo-keyword-map.ts`), dynamic blogs, and local leads database.
 - `/src/app/` - Layout structure, core static views, and dynamic parameters compiling SSG views.
-- `/src/components/` - Header mega-menu, footer with disclaimer, mobile sticky navigation, and accessible forms.
-- `/seo/` - Indexing checklist, cannibalisation audit, redirections registry, and validation scripts.
+- `/src/components/` - Header mega-menu, footer with disclaimer, Google Analytics, mobile sticky navigation, and accessible forms.
+- `/public/` - Static assets, images, and `llms.txt`.
 
 ## Installation & Running Locally
 
@@ -38,6 +38,27 @@ Production-ready, highly optimized Next.js App Router website for **Guruji Surgi
    ```bash
    npm start
    ```
+
+## Google Analytics (GA4) & Google Search Console Setup
+
+### 1. Google Analytics (GA4)
+1. Go to [Google Analytics](https://analytics.google.com/) and create a property for your website.
+2. In **Admin** > **Data Streams** > **Web**, copy your **Measurement ID** (e.g. `G-XXXXXXXXXX`).
+3. Add it to your `.env` file (or Hostinger Environment Variables):
+   ```env
+   NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX
+   ```
+
+### 2. Google Search Console
+1. Go to [Google Search Console](https://search.google.com/search-console).
+2. Choose **URL prefix** and enter `https://gurujisurgicalcentre.com`.
+3. Under **HTML tag** verification method, copy the verification code string inside `content="..."`.
+4. Add it to your `.env` file (or Hostinger Environment Variables):
+   ```env
+   NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=your_google_verification_code_here
+   ```
+5. Once your site is live, submit your XML sitemap in Google Search Console:
+   - Go to **Sitemaps** > Enter `sitemap.xml` > Click **Submit**.
 
 ## Deploying to Hostinger
 
@@ -75,10 +96,10 @@ Set the following secrets in GitHub (**Settings** > **Secrets and variables** > 
 
 ## Environment Variables
 Copy `.env.example` to `.env` and fill in:
+- `NEXT_PUBLIC_GA_MEASUREMENT_ID`: Google Analytics GA4 Measurement ID (`G-XXXXXXXXXX`).
+- `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`: Google Search Console verification code.
 - `ADMIN_PASSWORD`: Access secret for the `/admin` portal.
 - `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`: Hostinger Titan or custom email credentials for patient inquiry notifications.
 - `GOOGLE_SHEET_API_URL`: (Optional) Apps Script Web App URL for real-time lead and analytics sync.
 
-## Audits & Verification Reports
-Check root files (`PERFORMANCE_REPORT.md`, `ACCESSIBILITY_REPORT.md`, `QA_REPORT.md`) for detailed test metrics and compliance certifications.
 
